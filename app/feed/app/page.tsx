@@ -45,7 +45,7 @@ export default function Home() {
       if (!anchorWallet) return;
       const prog = getProgram(anchorWallet);
       const registryPda = getRegistryPda();
-      const registry = await prog.account.registry.fetch(registryPda) as any;
+      const registry = await (prog.account as any).registry.fetch(registryPda) as any;
       const count = registry.submissionCount.toNumber();
       setTotal(count);
 
@@ -53,7 +53,7 @@ export default function Home() {
       for (let i = count - 1; i >= Math.max(0, count - 20); i--) {
         const pda = getSubmissionPda(i);
         try {
-          const s = await prog.account.submission.fetch(pda) as any;
+          const s = await (prog.account as any).submission.fetch(pda) as any;
           items.push({
             index: i,
             title: s.title,

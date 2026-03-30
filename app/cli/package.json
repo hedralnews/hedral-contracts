@@ -9,15 +9,21 @@
   "scripts": {
     "build": "tsc",
     "start": "ts-node src/index.ts",
-    "dev": "ts-node src/index.ts"
+    "dev": "ts-node src/index.ts",
+    "bot": "ts-node src/bot/agent.ts once",
+    "bot:schedule": "ts-node src/bot/agent.ts schedule 30"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",
     "@solana/web3.js": "^1.87.6",
+    "axios": "^1.14.0",
     "chalk": "^4.1.2",
+    "cheerio": "^1.2.0",
     "commander": "^11.1.0",
     "dotenv": "^16.3.1",
+    "node-cron": "^4.2.1",
     "ora": "^5.4.1",
+    "rss-parser": "^3.13.0",
     "table": "^6.8.1"
   },
   "devDependencies": {
